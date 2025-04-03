@@ -4,11 +4,17 @@ Here's a list of recent releases of Closure Compiler.
 See the [README](https://github.com/google/closure-compiler#getting-started) for how to obtain the latest release.
 We also update the source distribution and the compile service (at http://closure-compiler.appspot.com) at each release.
 
-The Closure Compiler team's goal is to release during the first week of every month, although we may miss that deadline due to unexpected internal test failures or holidays.
+~The Closure Compiler team's goal is to release during the first week of every month, although we may miss that deadline due to unexpected internal test failures or holidays.~
+
+The Closure Compiler team is currently reevaluating our release cadence. See https://github.com/google/closure-compiler/issues/4220 for updates.
 
 For complete list of changes refer to the [change log](https://github.com/google/closure-compiler/commits/master).
 
 ## Details
+
+### April 3, 2025 (v20250402)
+
+Included commits: https://github.com/google/closure-compiler/compare/v20240317...v20250402.1
 
 ### March 17, 2024 (v20240317)
 
