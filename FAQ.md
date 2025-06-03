@@ -48,7 +48,7 @@ multi-line `goog.require` statements.
 
 ### The compiler crashes with `UnsupportedClassVersionError` or `Unsupported major.minor version 51.0` or `NoSuchMethodError`
 
-Closure Compiler requires [Java 21](http://www.oracle.com/technetwork/java/javase/downloads/index.html) or newer. This cryptic error message is Java's way of telling you to upgrade your version of Java.
+This cryptic error message is Java's way of telling you to upgrade your version of Java. See https://github.com/google/closure-compiler?tab=readme-ov-file#building-the-compiler for the currently required Java version.
 
 ### I get a "Trailing comma is not legal" error. But it works on Firefox!
 
@@ -207,7 +207,7 @@ The workaround is to rewrite the `yield x` into a separate variable.
 
 ### What version of Java is required?
 
-[Java 11](http://www.oracle.com/technetwork/java/javase/downloads/index.html) or newer is required to run Closure Compiler.
+See https://github.com/google/closure-compiler?tab=readme-ov-file#building-the-compiler for the latest requirements for building the compiler.
 
 ### What are the recommended Java VM command-line options?
 
