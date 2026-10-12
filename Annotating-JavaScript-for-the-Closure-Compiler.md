@@ -55,6 +55,7 @@ This table includes only tags that affect on the behavior of the Closure Compile
     + [`@nocollapse`](#nocollapse)
     + [`@noinline`](#noinline)
     + [`@nosideeffects` `@modifies {this|arguments}`](#nosideeffects-modifies-thisarguments)
+    + [`@pureOrBreakMyCode`](#pureorbreakmycode)
     + [`@throws {Type}`](#throws-type)
 
 ---
@@ -918,6 +919,39 @@ a.prototype.noSideEffectsFn3 = function() {
   ...
 };
 ```
+
+---
+
+### `@pureOrBreakMyCode`
+
+A call-site assertion, intended for use by **code generators** (it is emitted by
+the Angular compiler, Soy, and the jspb protobuf plugin), that the annotated
+call expression has no side effects and does not depend on mutable global
+state. The compiler does not verify this. If the assertion is wrong, the
+compiled program is silently broken — hence the name. Hand-written code should
+normally rely on the compiler's own side-effect analysis or on
+`@nosideeffects` instead.
+
+The compiler uses it in exactly two places:
+
+* **Unused-code removal**: if the value is assigned to a variable or property
+  that turns out to be unused, the entire call (including its arguments) is
+  deleted instead of being kept for its side effects.
+* **Cross-chunk code motion**: a top-level definition whose initializer
+  contains such a call may be moved into a later-loading chunk, which the
+  compiler otherwise refuses to do for function calls.
+
+Place the annotation immediately before the parenthesized call expression:
+
+```javascript
+/** @const */
+Component.metadata = /** @pureOrBreakMyCode */ (defineMetadata({...}));
+```
+
+Unlike `@nosideeffects`, this annotation goes on the *call*, not on the
+function definition. See
+[`@pureOrBreakMyCode`](https://github.com/google/closure-compiler/wiki/pureOrBreakMyCode)
+for the full contract, placement rules, and pitfalls.
 
 ---
 
