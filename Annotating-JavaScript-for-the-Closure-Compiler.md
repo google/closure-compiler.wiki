@@ -950,7 +950,7 @@ Component.metadata = /** @pureOrBreakMyCode */ (defineMetadata({...}));
 
 Unlike `@nosideeffects`, this annotation goes on the *call*, not on the
 function definition. See
-[`@pureOrBreakMyCode`](https://github.com/google/closure-compiler/wiki/pureOrBreakMyCode)
+[`@pureOrBreakMyCode`](https://github.com/google/closure-compiler/wiki/@pureOrBreakMyCode)
 for the full contract, placement rules, and pitfalls.
 
 ---
